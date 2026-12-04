@@ -1,5 +1,7 @@
 # home-remote-dev-env
 
+**日本語** | [English](README.en.md) | [中文](README.zh-CN.md)
+
 海外滞在中でも日本の自宅 PC で開発を続けるための、**遠隔起動・リモート開発・リモートデスクトップ環境**の設計・構築記録です。
 
 Raspberry Pi による Wake-on-LAN、Tailscale（WireGuard ベースの VPN）、クラウドサーバー上に自前で構築した frp と RustDesk 中継サーバーを組み合わせ、**VPN が使えない状況でも別経路で起動・接続できる**構成にしています。
