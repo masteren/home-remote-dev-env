@@ -12,7 +12,7 @@ flowchart LR
     Mac -->|"SSH（备用：frp）"| frps
     Pi["Raspberry Pi 5<br/>frpc / WoL"] -->|"向外连接"| frps["云：frps"]
     Pi -->|"Magic Packet"| PC["Windows 电脑"]
-    Mac -->|"VS Code Remote-SSH"| PC
+    Mac -->|"VS Code Remote-SSH (Tailscale)"| PC
     Mac -->|"远程桌面"| rd["云：RustDesk 中继"]
     PC --> rd
 ```
@@ -20,7 +20,7 @@ flowchart LR
 | 用途 | 主路径 | 备用路径 |
 |---|---|---|
 | 远程开机 | Tailscale → Raspberry Pi → WoL | 自建服务器的 frp → Raspberry Pi → WoL |
-| 远程开发 | VS Code Remote-SSH | 远程桌面里的 VS Code |
+| 远程开发 | VS Code Remote-SSH（经 Tailscale） | 远程桌面里的 VS Code |
 | 远程桌面 | RustDesk（自建中继） | — |
 
 在 Mac 上用 `wakepc`、`pcstatus`、`shutpc` 等命令操作（[`mac/aliases.zsh`](mac/aliases.zsh)）。
