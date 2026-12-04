@@ -12,7 +12,7 @@ flowchart LR
     Mac -->|"SSH (backup: frp)"| frps
     Pi["Raspberry Pi 5<br/>frpc / WoL"] -->|"outbound"| frps["Cloud: frps"]
     Pi -->|"Magic Packet"| PC["Windows PC"]
-    Mac -->|"VS Code Remote-SSH"| PC
+    Mac -->|"VS Code Remote-SSH (Tailscale)"| PC
     Mac -->|"Remote desktop"| rd["Cloud: RustDesk relay"]
     PC --> rd
 ```
@@ -20,7 +20,7 @@ flowchart LR
 | Role | Main route | Backup route |
 |---|---|---|
 | Wake-up | Tailscale → Raspberry Pi → WoL | frp on my own server → Raspberry Pi → WoL |
-| Remote development | VS Code Remote-SSH | VS Code over remote desktop |
+| Remote development | VS Code Remote-SSH (via Tailscale) | VS Code over remote desktop |
 | Remote desktop | RustDesk (own relay server) | — |
 
 From the Mac, commands such as `wakepc`, `pcstatus` and `shutpc` do everything ([`mac/aliases.zsh`](mac/aliases.zsh)).

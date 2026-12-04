@@ -12,7 +12,7 @@ flowchart LR
     Mac -->|"SSH（予備：frp）"| frps
     Pi["Raspberry Pi 5<br/>frpc / WoL"] -->|"外向き接続"| frps["クラウド：frps"]
     Pi -->|"Magic Packet"| PC["Windows PC"]
-    Mac -->|"VS Code Remote-SSH"| PC
+    Mac -->|"VS Code Remote-SSH (Tailscale)"| PC
     Mac -->|"リモートデスクトップ"| rd["クラウド：RustDesk 中継"]
     PC --> rd
 ```
@@ -20,7 +20,7 @@ flowchart LR
 | 役割 | 主経路 | 予備経路 |
 |---|---|---|
 | 遠隔起動 | Tailscale → Raspberry Pi → WoL | 自前サーバーの frp → Raspberry Pi → WoL |
-| リモート開発 | VS Code Remote-SSH | リモートデスクトップ上の VS Code |
+| リモート開発 | VS Code Remote-SSH（Tailscale 経由） | リモートデスクトップ上の VS Code |
 | リモートデスクトップ | RustDesk（自前の中継サーバー） | — |
 
 Mac からは `wakepc` / `pcstatus` / `shutpc` などのコマンドで操作する（[`mac/aliases.zsh`](mac/aliases.zsh)）。
